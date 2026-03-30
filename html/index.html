@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced FiveM System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==">
+</head>
+<body>
+    <!-- HUD -->
+    <div id="hud" class="hud">
+        <div class="hud-item">
+            <i class="fas fa-wallet"></i>
+            <span id="money">$0</span>
+        </div>
+        <div class="hud-item">
+            <i class="fas fa-university"></i>
+            <span id="bank">$0</span>
+        </div>
+        <div class="hud-item">
+            <i class="fas fa-heart"></i>
+            <div class="progress-bar">
+                <div id="health-bar" class="progress-fill health"></div>
+            </div>
+        </div>
+        <div class="hud-item">
+            <i class="fas fa-shield-alt"></i>
+            <div class="progress-bar">
+                <div id="armor-bar" class="progress-fill armor"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="menu hidden">
+        <div class="menu-header">
+            <h2>Advanced FiveM System</h2>
+            <button class="close-btn" onclick="closeMenu()">&times;</button>
+        </div>
+        
+        <div class="menu-content">
+            <!-- Player Info -->
+            <div class="menu-section">
+                <h3>Player Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Cash:</label>
+                        <span id="player-money">$0</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Bank:</label>
+                        <span id="player-bank">$0</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Job:</label>
+                        <span id="player-job">Unemployed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicles -->
+            <div class="menu-section">
+                <h3>Your Vehicles</h3>
+                <div id="vehicle-list" class="item-list">
+                    <!-- Vehicles will be loaded here -->
+                </div>
+                <div class="spawn-section">
+                    <input type="text" id="vehicle-model" placeholder="Vehicle model (e.g., adder)">
+                    <button onclick="spawnVehicle()">Spawn Vehicle</button>
+                </div>
+            </div>
+
+            <!-- Houses -->
+            <div class="menu-section">
+                <h3>Your Houses</h3>
+                <div id="house-list" class="item-list">
+                    <!-- Houses will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Money Transfer -->
+            <div class="menu-section">
+                <h3>Money Transfer</h3>
+                <div class="transfer-form">
+                    <div class="form-group">
+                        <label>Amount:</label>
+                        <input type="number" id="transfer-amount" min="1" placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label>From:</label>
+                        <select id="transfer-from">
+                            <option value="cash">Cash</option>
+                            <option value="bank">Bank</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>To:</label>
+                        <select id="transfer-to">
+                            <option value="bank">Bank</option>
+                            <option value="cash">Cash</option>
+                        </select>
+                    </div>
+                    <button onclick="transferMoney()">Transfer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Death Screen -->
+    <div id="death-screen" class="death-screen hidden">
+        <div class="death-content">
+            <h2>You are dead</h2>
+            <p>Respawning in <span id="respawn-timer">5</span> seconds...</p>
+            <div class="death-animation">
+                <div class="pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notifications" class="notifications"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h2>Advanced FiveM System</h2>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
